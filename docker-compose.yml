@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  backgestion:
+    build:
+      context: ./BackGestion
+      dockerfile: Dockerfile
+    image: webapp_backgestion:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - webapp  # opcional, si hay dependencia lógica
+
+  webapp:
+    build:
+      context: ./WebApp
+      dockerfile: Dockerfile
+    image: webapp_front:latest
+    ports:
+      - "8081:80"
